@@ -1,0 +1,7 @@
+project_id         = "gen-lang-client-0162269536"
+region             = "asia-south1"
+zone               = "asia-south1-a"
+cluster_name       = "tradops-gke"
+artifact_repo_name = "tradops-repo"
+machine_type       = "e2-standard-2"
+github_repo_url    = "https://github.com/IshikaNadar/tradops.git"

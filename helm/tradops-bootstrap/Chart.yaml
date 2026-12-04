@@ -1,0 +1,6 @@
+apiVersion: v2
+name: tradops-bootstrap
+description: Bootstraps ArgoCD Application and Grafana dashboard for TradOps
+type: application
+version: 0.1.0
+appVersion: "1.0.0"

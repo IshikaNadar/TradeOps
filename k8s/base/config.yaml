@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tradops-config
+data:
+  MARKET_SERVICE_URL: "http://market-service:80"
+  PORTFOLIO_SERVICE_URL: "http://portfolio-service:80"
+  REDIS_URL: "redis://redis:6379/0"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tradops-secrets
+type: Opaque
+stringData:
+  JWT_SECRET: "tradops-gke-jwt-secret-replace-me"
+  POSTGRES_USER: "tradops"
+  POSTGRES_PASSWORD: "tradops-pg-password"
+  POSTGRES_DB: "tradops"
+  DATABASE_URL: "postgresql://tradops:tradops-pg-password@postgres:5432/tradops"

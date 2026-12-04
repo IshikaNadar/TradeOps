@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TradOps — Cloud Trading Terminal</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo-mark">T</span>
+      <div>
+        <strong>TradOps</strong>
+        <span class="subtitle">GKE Microservices Trading Platform</span>
+      </div>
+    </div>
+    <div class="user-bar" id="userBar">
+      <span id="userLabel">Not signed in</span>
+      <button id="logoutBtn" class="btn-ghost hidden">Logout</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="loginCard" class="card login-card">
+      <h2>Sign in to TradOps</h2>
+      <p class="muted">Demo account pre-filled for your GCP environment.</p>
+      <form id="loginForm">
+        <label>Email
+          <input type="email" id="email" value="ishunadarishika54@gmail.com" required />
+        </label>
+        <label>Password
+          <input type="password" id="password" value="tradops123" required />
+        </label>
+        <button type="submit" class="btn-primary">Sign In</button>
+        <p id="loginError" class="error"></p>
+      </form>
+    </section>
+
+    <section id="dashboard" class="grid hidden">
+      <div class="card watchlist">
+        <div class="card-header">
+          <h3>NSE Watchlist (Live Ticks)</h3>
+          <span class="badge">3s refresh</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>LTP (₹)</th>
+              <th>Change</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="quotesBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card order-ticket">
+        <div class="card-header">
+          <h3>Place Order</h3>
+          <span class="badge">NSE EQ</span>
+        </div>
+        <form id="orderForm">
+          <label>Symbol
+            <select id="orderSymbol">
+              <option value="RELIANCE">RELIANCE</option>
+              <option value="TCS">TCS</option>
+              <option value="INFY">INFY</option>
+              <option value="HDFCBANK">HDFCBANK</option>
+              <option value="ICICIBANK">ICICIBANK</option>
+              <option value="ZOMATO">ZOMATO</option>
+            </select>
+          </label>
+          <div class="row">
+            <label>Side
+              <select id="orderSide">
+                <option value="BUY">BUY</option>
+                <option value="SELL">SELL</option>
+              </select>
+            </label>
+            <label>Quantity
+              <input type="number" id="orderQty" value="5" min="1" required />
+            </label>
+          </div>
+          <label>Order Type
+            <select id="orderType">
+              <option value="MARKET">MARKET</option>
+              <option value="LIMIT">LIMIT</option>
+            </select>
+          </label>
+          <label id="limitPriceWrap" class="hidden">Limit Price (₹)
+            <input type="number" step="0.05" id="limitPrice" placeholder="0.00" />
+          </label>
+          <button type="submit" class="btn-primary">Execute Order</button>
+          <p id="orderStatus" class="status-msg"></p>
+        </form>
+      </div>
+
+      <div class="card portfolio">
+        <div class="card-header">
+          <h3>Portfolio &amp; Funds</h3>
+          <div class="metrics-strip">
+            <span>Margin: <strong id="marginVal">₹0</strong></span>
+            <span>P&amp;L: <strong id="pnlVal">₹0</strong></span>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Qty</th>
+              <th>Avg (₹)</th>
+              <th>LTP (₹)</th>
+              <th>P&amp;L (₹)</th>
+            </tr>
+          </thead>
+          <tbody id="holdingsBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card orders">
+        <div class="card-header">
+          <h3>Order Book</h3>
+          <button id="refreshOrdersBtn" class="btn-ghost">Refresh</button>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Order ID</th>
+              <th>Symbol</th>
+              <th>Side</th>
+              <th>Qty</th>
+              <th>Price (₹)</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>

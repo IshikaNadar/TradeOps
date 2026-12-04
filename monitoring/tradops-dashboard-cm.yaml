@@ -1,0 +1,66 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tradops-grafana-dashboard
+  namespace: monitoring
+  labels:
+    grafana_dashboard: "1"
+data:
+  tradops-overview.json: |
+    {
+      "title": "TradOps Microservices & Trading Overview",
+      "uid": "tradops-overview",
+      "schemaVersion": 39,
+      "version": 1,
+      "refresh": "10s",
+      "panels": [
+        {
+          "id": 1,
+          "title": "HTTP Request Rate (req/s) by Service",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+          "targets": [
+            {
+              "expr": "sum by (service) (rate(http_requests_total[1m]))",
+              "legendFormat": "{{service}}"
+            }
+          ]
+        },
+        {
+          "id": 2,
+          "title": "P95 Latency (seconds) by Service",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+          "targets": [
+            {
+              "expr": "histogram_quantile(0.95, sum by (le, service) (rate(http_request_duration_seconds_bucket[5m])))",
+              "legendFormat": "{{service}} p95"
+            }
+          ]
+        },
+        {
+          "id": 3,
+          "title": "Orders Executed (BUY / SELL)",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+          "targets": [
+            {
+              "expr": "sum by (side, status) (rate(tradops_orders_total[5m])) * 60",
+              "legendFormat": "{{side}} - {{status}} (orders/min)"
+            }
+          ]
+        },
+        {
+          "id": 4,
+          "title": "NSE Quote Ticks / sec",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+          "targets": [
+            {
+              "expr": "sum by (symbol) (rate(tradops_quote_ticks_total[1m]))",
+              "legendFormat": "{{symbol}}"
+            }
+          ]
+        }
+      ]
+    }

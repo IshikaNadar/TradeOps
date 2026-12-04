@@ -1,0 +1,3 @@
+repoURL: https://github.com/IshikaNadar/tradops.git
+targetRevision: main
+path: k8s/overlays/prod
