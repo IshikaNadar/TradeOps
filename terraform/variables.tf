@@ -37,5 +37,5 @@ variable "machine_type" {
 variable "github_repo_url" {
   description = "Single GitHub repository URL for TradOps source and GitOps manifests"
   type        = string
-  default     = "https://github.com/IshikaNadar/tradops.git"
+  default     = "https://github.com/IshikaNadar/TradeOps.git"
 }
