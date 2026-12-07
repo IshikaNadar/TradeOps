@@ -1,0 +1,10 @@
+gcp-sa-key.json
+*.pyc
+__pycache__/
+.env
+.DS_Store
+.terraform/
+*.tfstate
+*.tfstate.*
+.terraform.lock.hcl
+
