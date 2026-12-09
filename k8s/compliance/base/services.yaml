@@ -1,0 +1,113 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: risk-audit-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: risk-audit-service
+  template:
+    metadata:
+      labels:
+        app: risk-audit-service
+    spec:
+      containers:
+        - name: risk-audit-service
+          image: risk-audit-service
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: tradops-compliance-config
+            - secretRef:
+                name: tradops-compliance-secrets
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: risk-audit-service
+  labels:
+    monitoring: tradops
+spec:
+  selector:
+    app: risk-audit-service
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: watchlist-service
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: watchlist-service
+  template:
+    metadata:
+      labels:
+        app: watchlist-service
+    spec:
+      containers:
+        - name: watchlist-service
+          image: watchlist-service
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - secretRef:
+                name: tradops-compliance-secrets
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: 8080
+            initialDelaySeconds: 15
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 50m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: watchlist-service
+  labels:
+    monitoring: tradops
+spec:
+  selector:
+    app: watchlist-service
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

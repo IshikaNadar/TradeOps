@@ -1,0 +1,16 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tradops-compliance-config
+data:
+  MAX_ORDER_QTY: "500"
+  MAX_ORDER_VALUE_INR: "250000"
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: tradops-compliance-secrets
+type: Opaque
+stringData:
+  JWT_SECRET: "tradops-gke-jwt-secret-replace-me"
+  DATABASE_URL: "postgresql://tradops:tradops-pg-password@postgres.tradops.svc.cluster.local:5432/tradops"

@@ -11,7 +11,7 @@ data:
       "title": "TradOps Microservices & Trading Overview",
       "uid": "tradops-overview",
       "schemaVersion": 39,
-      "version": 1,
+      "version": 2,
       "refresh": "10s",
       "panels": [
         {
@@ -59,6 +59,30 @@ data:
             {
               "expr": "sum by (symbol) (rate(tradops_quote_ticks_total[1m]))",
               "legendFormat": "{{symbol}}"
+            }
+          ]
+        },
+        {
+          "id": 5,
+          "title": "Pre-Trade Risk Checks (APPROVED vs BLOCKED)",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+          "targets": [
+            {
+              "expr": "sum by (result, rule) (rate(tradops_risk_checks_total[5m])) * 60",
+              "legendFormat": "{{result}} ({{rule}})"
+            }
+          ]
+        },
+        {
+          "id": 6,
+          "title": "Active Microservice Pods (tradops & tradops-compliance)",
+          "type": "timeseries",
+          "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+          "targets": [
+            {
+              "expr": "count by (namespace, pod) (kube_pod_status_phase{namespace=~\"tradops.*\",phase=\"Running\"})",
+              "legendFormat": "{{namespace}}/{{pod}}"
             }
           ]
         }

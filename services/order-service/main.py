@@ -15,6 +15,10 @@ APP_NAME = "order-service"
 DATABASE_URL = os.getenv("DATABASE_URL", "postgresql://tradops:tradops@postgres:5432/tradops")
 MARKET_SERVICE_URL = os.getenv("MARKET_SERVICE_URL", "http://market-service:8080")
 PORTFOLIO_SERVICE_URL = os.getenv("PORTFOLIO_SERVICE_URL", "http://portfolio-service:8080")
+RISK_SERVICE_URL = os.getenv(
+    "RISK_SERVICE_URL",
+    "http://risk-audit-service.tradops-compliance.svc.cluster.local:80",
+)
 JWT_SECRET = os.getenv("JWT_SECRET", "tradops-dev-secret-change-in-prod")
 JWT_ALGORITHM = "HS256"
 
@@ -172,20 +176,42 @@ def place_order(payload: OrderRequest, authorization: Optional[str] = Header(def
     status = "FILLED"
     reason = None
 
-    settle_resp = httpx.post(
-        f"{PORTFOLIO_SERVICE_URL}/api/portfolio/settle",
-        json={
-            "user_id": user_id,
-            "symbol": sym,
-            "side": side,
-            "quantity": payload.quantity,
-            "price": exec_price,
-        },
-        timeout=5.0,
-    )
-    if settle_resp.status_code != 200:
-        status = "REJECTED"
-        reason = settle_resp.json().get("detail", "Settlement rejected")
+    # Cross-namespace Pre-Trade Risk check (tradops -> tradops-compliance)
+    try:
+        risk_resp = httpx.post(
+            f"{RISK_SERVICE_URL}/api/risk/check",
+            json={
+                "user_id": user_id,
+                "symbol": sym,
+                "side": side,
+                "quantity": payload.quantity,
+                "price": exec_price,
+            },
+            timeout=3.0,
+        )
+        if risk_resp.status_code == 200:
+            risk_data = risk_resp.json()
+            if not risk_data.get("approved", True):
+                status = "REJECTED"
+                reason = risk_data.get("reason", "Blocked by pre-trade risk check")
+    except Exception:
+        pass
+
+    if status == "FILLED":
+        settle_resp = httpx.post(
+            f"{PORTFOLIO_SERVICE_URL}/api/portfolio/settle",
+            json={
+                "user_id": user_id,
+                "symbol": sym,
+                "side": side,
+                "quantity": payload.quantity,
+                "price": exec_price,
+            },
+            timeout=5.0,
+        )
+        if settle_resp.status_code != 200:
+            status = "REJECTED"
+            reason = settle_resp.json().get("detail", "Settlement rejected")
 
     with _get_conn() as conn:
         with conn.cursor() as cur:

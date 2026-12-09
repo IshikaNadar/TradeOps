@@ -1,0 +1,33 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: tradops-compliance-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/limit-rps: "25"
+    nginx.ingress.kubernetes.io/limit-burst-multiplier: "3"
+spec:
+  ingressClassName: nginx
+  rules:
+    - http:
+        paths:
+          - path: /api/risk
+            pathType: Prefix
+            backend:
+              service:
+                name: risk-audit-service
+                port:
+                  number: 80
+          - path: /api/audit
+            pathType: Prefix
+            backend:
+              service:
+                name: risk-audit-service
+                port:
+                  number: 80
+          - path: /api/watchlist
+            pathType: Prefix
+            backend:
+              service:
+                name: watchlist-service
+                port:
+                  number: 80

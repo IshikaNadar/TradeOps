@@ -108,7 +108,24 @@ document.getElementById("orderForm").addEventListener("submit", async (e) => {
   await refreshAll();
 });
 
-document.getElementById("refreshOrdersBtn").addEventListener("click", fetchOrders);
+document.getElementById("watchlistForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const symbol = document.getElementById("wlSymbol").value;
+  const alertRaw = document.getElementById("wlAlert").value;
+  const payload = {
+    symbol,
+    target_alert_price: alertRaw ? Number(alertRaw) : null,
+  };
+  await fetch("/api/watchlist", {
+    method: "POST",
+    headers: authHeaders(),
+    body: JSON.stringify(payload),
+  });
+  document.getElementById("wlAlert").value = "";
+  await fetchWatchlist();
+});
+
+document.getElementById("refreshOrdersBtn").addEventListener("click", refreshAll);
 
 async function fetchQuotes() {
   const res = await fetch("/api/market/quotes");
@@ -131,6 +148,14 @@ async function fetchQuotes() {
 
 window.selectSymbol = (sym) => {
   document.getElementById("orderSymbol").value = sym;
+};
+
+window.deleteWatchlist = async (sym) => {
+  await fetch(`/api/watchlist/${sym}`, {
+    method: "DELETE",
+    headers: authHeaders(),
+  });
+  await fetchWatchlist();
 };
 
 async function fetchPortfolio() {
@@ -182,12 +207,49 @@ async function fetchOrders() {
   `).join("");
 }
 
+async function fetchWatchlist() {
+  const res = await fetch("/api/watchlist", { headers: authHeaders() });
+  if (!res.ok) return;
+  const data = await res.json();
+  const tbody = document.getElementById("watchlistBody");
+  if (!data.items.length) {
+    tbody.innerHTML = `<tr><td colspan="3" class="muted">No watchlist symbols.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = data.items.map((item) => `
+    <tr>
+      <td><strong>${item.symbol}</strong></td>
+      <td>${item.target_alert_price ? `₹${Number(item.target_alert_price).toFixed(2)}` : "-"}</td>
+      <td><button class="btn-mini" onclick="deleteWatchlist('${item.symbol}')">Remove</button></td>
+    </tr>
+  `).join("");
+}
+
+async function fetchAuditLogs() {
+  const res = await fetch("/api/audit/logs", { headers: authHeaders() });
+  if (!res.ok) return;
+  const data = await res.json();
+  const tbody = document.getElementById("auditBody");
+  if (!data.logs.length) {
+    tbody.innerHTML = `<tr><td colspan="4" class="muted">Place an order to see RMS audit entries.</td></tr>`;
+    return;
+  }
+  tbody.innerHTML = data.logs.map((l) => `
+    <tr>
+      <td>${l.event_id}</td>
+      <td>${l.symbol || "-"}</td>
+      <td class="${l.outcome === "APPROVED" ? "pos" : "neg"}">${l.outcome}</td>
+      <td class="muted">${l.details}</td>
+    </tr>
+  `).join("");
+}
+
 async function refreshMarketAndPortfolio() {
   await Promise.all([fetchQuotes(), fetchPortfolio()]);
 }
 
 async function refreshAll() {
-  await Promise.all([fetchQuotes(), fetchPortfolio(), fetchOrders()]);
+  await Promise.all([fetchQuotes(), fetchPortfolio(), fetchOrders(), fetchWatchlist(), fetchAuditLogs()]);
 }
 
 initSession();

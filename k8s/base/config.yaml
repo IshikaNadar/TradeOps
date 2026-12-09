@@ -5,6 +5,7 @@ metadata:
 data:
   MARKET_SERVICE_URL: "http://market-service:80"
   PORTFOLIO_SERVICE_URL: "http://portfolio-service:80"
+  RISK_SERVICE_URL: "http://risk-audit-service.tradops-compliance.svc.cluster.local:80"
   REDIS_URL: "redis://redis:6379/0"
 ---
 apiVersion: v1

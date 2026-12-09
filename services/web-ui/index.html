@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>TradOps — Cloud Trading Terminal</title>
+  <title>TradeOps — Cloud Trading Terminal</title>
   <link rel="stylesheet" href="/styles.css" />
 </head>
 <body>
@@ -11,8 +11,8 @@
     <div class="brand">
       <span class="logo-mark">T</span>
       <div>
-        <strong>TradOps</strong>
-        <span class="subtitle">GKE Microservices Trading Platform</span>
+        <strong>TradeOps</strong>
+        <span class="subtitle">Multi-Namespace GKE Trading Platform (7 Microservices)</span>
       </div>
     </div>
     <div class="user-bar" id="userBar">
@@ -23,7 +23,7 @@
 
   <main class="container">
     <section id="loginCard" class="card login-card">
-      <h2>Sign in to TradOps</h2>
+      <h2>Sign in to TradeOps</h2>
       <p class="muted">Demo account pre-filled for your GCP environment.</p>
       <form id="loginForm">
         <label>Email
@@ -40,8 +40,8 @@
     <section id="dashboard" class="grid hidden">
       <div class="card watchlist">
         <div class="card-header">
-          <h3>NSE Watchlist (Live Ticks)</h3>
-          <span class="badge">3s refresh</span>
+          <h3>NSE Live Market</h3>
+          <span class="badge">market-service (3s)</span>
         </div>
         <table>
           <thead>
@@ -58,8 +58,8 @@
 
       <div class="card order-ticket">
         <div class="card-header">
-          <h3>Place Order</h3>
-          <span class="badge">NSE EQ</span>
+          <h3>Place Order (RMS Checked)</h3>
+          <span class="badge" id="rmsLimitBadge">Max ₹2.5L / 500 qty</span>
         </div>
         <form id="orderForm">
           <label>Symbol
@@ -136,6 +136,53 @@
             </tr>
           </thead>
           <tbody id="ordersBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card custom-watchlist">
+        <div class="card-header">
+          <h3>My Watchlist &amp; Alerts</h3>
+          <span class="badge">tradops-compliance ns</span>
+        </div>
+        <form id="watchlistForm" class="inline-form">
+          <select id="wlSymbol">
+            <option value="RELIANCE">RELIANCE</option>
+            <option value="TCS">TCS</option>
+            <option value="INFY">INFY</option>
+            <option value="HDFCBANK">HDFCBANK</option>
+            <option value="ICICIBANK">ICICIBANK</option>
+            <option value="ZOMATO">ZOMATO</option>
+          </select>
+          <input type="number" step="0.05" id="wlAlert" placeholder="Alert price (₹)" />
+          <button type="submit" class="btn-mini">Save</button>
+        </form>
+        <table>
+          <thead>
+            <tr>
+              <th>Symbol</th>
+              <th>Alert (₹)</th>
+              <th>Remove</th>
+            </tr>
+          </thead>
+          <tbody id="watchlistBody"></tbody>
+        </table>
+      </div>
+
+      <div class="card audit-log">
+        <div class="card-header">
+          <h3>Pre-Trade Risk &amp; Audit Ledger</h3>
+          <span class="badge">risk-audit-service</span>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>Event</th>
+              <th>Symbol</th>
+              <th>Outcome</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody id="auditBody"></tbody>
         </table>
       </div>
     </section>
