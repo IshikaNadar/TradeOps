@@ -9,7 +9,7 @@ resources:
 images:
   - name: risk-audit-service
     newName: asia-south1-docker.pkg.dev/gen-lang-client-0162269536/tradops-repo/risk-audit-service
-    newTag: 98fda84a886c77c4ef3ddb985f0a1f181e25406a
+    newTag: e4e926d70358906b01e3cf69890b03f121d25313
   - name: watchlist-service
     newName: asia-south1-docker.pkg.dev/gen-lang-client-0162269536/tradops-repo/watchlist-service
-    newTag: 98fda84a886c77c4ef3ddb985f0a1f181e25406a
+    newTag: e4e926d70358906b01e3cf69890b03f121d25313
