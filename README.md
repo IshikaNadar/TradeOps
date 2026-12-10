@@ -11,8 +11,8 @@ RMS-backed Order Validation
 
 End-to-end Kubernetes microservices project pre-configured for:
 - **GitHub Repository**: `https://github.com/IshikaNadar/TradeOps`
-- **GCP Account**: `ishunadarishika54@gmail.com`
-- **GCP Project ID**: `gen-lang-client-0162269536` (`476381111833`)
+- **GCP Account**: <configured-cloud-account>
+- **GCP Project ID**: <project-id>
 - **Region / Zone**: `asia-south1` / `asia-south1-a` (zonal GKE cluster tuned for Free Trial 8-vCPU quota)
 
 ## Architecture
@@ -31,7 +31,7 @@ End-to-end Kubernetes microservices project pre-configured for:
 ## Deploy & Destroy with Terraform
 
 ### 1. Provision everything on GCP (`terraform apply`)
-Open [Google Cloud Shell](https://shell.cloud.google.com/?project=gen-lang-client-0162269536) (`ishunadarishika54@gmail.com`):
+Open [Google Cloud Shell] project=<gcp-project-id>
 ```bash
 git clone https://github.com/IshikaNadar/TradeOps.git
 cd TradeOps/terraform
@@ -54,7 +54,7 @@ kubectl get pods -n tradops-compliance
 kubectl get hpa -A
 kubectl get svc -n ingress-nginx ingress-nginx-controller
 ```
-Open `http://<EXTERNAL-IP>/` (`ishunadarishika54@gmail.com` / `tradops123`).
+Open `http://<EXTERNAL-IP>/` <demo-user> <demo-password>
 
 ### 4. Destroy Everything Cleanly (`terraform destroy`)
 ```bash
