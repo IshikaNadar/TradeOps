@@ -1,5 +1,14 @@
 # TradeOps — Advanced Multi-Namespace Microservices on GKE
 
+# TradeOps demonstrates:
+Terraform Infrastructure as Code
+GKE Deployment
+GitHub Actions CI/CD
+ArgoCD GitOps
+Kubernetes HPA, PDB & Network Policies
+Prometheus & Grafana Monitoring
+RMS-backed Order Validation
+
 End-to-end Kubernetes microservices project pre-configured for:
 - **GitHub Repository**: `https://github.com/IshikaNadar/TradeOps`
 - **GCP Account**: `ishunadarishika54@gmail.com`
