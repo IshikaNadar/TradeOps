@@ -9,16 +9,16 @@ resources:
 images:
   - name: auth-service
     newName: asia-south1-docker.pkg.dev/gen-lang-client-0162269536/tradops-repo/auth-service
-    newTag: 345fdd57efe621dabe0fbc83b1df1fd6d1346705
+    newTag: 98fda84a886c77c4ef3ddb985f0a1f181e25406a
   - name: market-service
     newName: asia-south1-docker.pkg.dev/gen-lang-client-0162269536/tradops-repo/market-service
-    newTag: 345fdd57efe621dabe0fbc83b1df1fd6d1346705
+    newTag: 98fda84a886c77c4ef3ddb985f0a1f181e25406a
   - name: order-service
     newName: asia-south1-docker.pkg.dev/gen-lang-client-0162269536/tradops-repo/order-service
-    newTag: 345fdd57efe621dabe0fbc83b1df1fd6d1346705
+    newTag: 98fda84a886c77c4ef3ddb985f0a1f181e25406a
   - name: portfolio-service
     newName: asia-south1-docker.pkg.dev/gen-lang-client-0162269536/tradops-repo/portfolio-service
-    newTag: 345fdd57efe621dabe0fbc83b1df1fd6d1346705
+    newTag: 98fda84a886c77c4ef3ddb985f0a1f181e25406a
   - name: web-ui
     newName: asia-south1-docker.pkg.dev/gen-lang-client-0162269536/tradops-repo/web-ui
-    newTag: 345fdd57efe621dabe0fbc83b1df1fd6d1346705
+    newTag: 98fda84a886c77c4ef3ddb985f0a1f181e25406a
